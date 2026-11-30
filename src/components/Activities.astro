@@ -1,0 +1,52 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import Arrow from "./Arrow.astro";
+const items = [
+  { name: "Снігоходи", text: "Прокат снігоходів Snigohod Drag." },
+  { name: "Квадроцикли", text: "Прокат квадроциклів від партнера каталогу." },
+  { name: "Джипінг і екскурсії", text: "Джипінг і екскурсії з Karpaty Express." },
+  { name: "Чани", text: "Гарячі чани, зокрема «Затишок»." },
+  { name: "Ресторани", text: "Сторінки ресторанів курорту." },
+];
+---
+<Section id="activities" rec="UX-R007" class="activities">
+  <div class="container grid">
+    <h2>Розваги</h2>
+    <ul class="list">
+      {items.map((it) => (
+        <li class="item">
+          <h3>{it.name}</h3>
+          <p class="desc">{it.text}</p>
+          <FutureLink note="Сторінка розділу — у повній версії сайту" class="item-link fl-end">
+            <span class="visually-hidden">{it.name}: окрема сторінка</span><Arrow class="item-arrow" />
+          </FutureLink>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Section>
+
+<style>
+  .activities { padding: var(--section-y) 0; background: var(--color-bg); }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: var(--fs-h2); line-height: 1.02; }
+  .list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-line); }
+  .list > li { border-bottom: 1px solid var(--color-line); }
+  .item { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) var(--tap); column-gap: 16px; align-items: center; padding: 20px 0; }
+  h3 { grid-column: 1; margin: 0; font-family: var(--font-display); font-weight: 700; font-size: var(--fs-32); line-height: 1.05; transition: color var(--dur-fast) var(--ease-out); }
+  .desc { grid-column: 1; margin: 4px 0 0; font-size: var(--fs-16); color: var(--color-muted); }
+  .item :global(.item-link) { grid-column: 2; grid-row: 1 / span 2; justify-content: center; width: var(--tap); height: var(--tap); color: var(--color-primary); }
+  .item :global(.item-arrow) { width: 24px; height: 24px; margin: 0; }
+  .item:hover :global(.item-arrow), .item :global(.item-link:focus-visible .item-arrow) { transform: translateX(4px); }
+  .item:hover h3 { color: var(--color-primary); }
+  @media (min-width: 768px) {
+    .grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+    h2 { grid-column: 1 / span 4; }
+    .list { grid-column: 5 / span 8; }
+    h3 { font-size: 2.25rem; }
+    .item { grid-template-columns: minmax(0, 16rem) minmax(0, 1fr) var(--tap); column-gap: 24px; }
+    .desc { grid-column: 2; grid-row: 1; margin: 0; }
+    .item :global(.item-link) { grid-column: 3; grid-row: 1; }
+  }
+</style>

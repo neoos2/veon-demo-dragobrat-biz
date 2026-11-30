@@ -1,0 +1,44 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import Arrow from "./Arrow.astro";
+---
+<Section id="area" class="area">
+  <div class="container grid">
+    <div class="head">
+      <h2>Ясіня і Лазещина</h2>
+      <p>Житло в долині поруч із курортом.</p>
+    </div>
+    <ul class="villages">
+      <li>
+        <h3>Ясіня</h3>
+        <p>Звідси — трансфер на полонину.</p>
+        <FutureLink note="Житло в Ясіні — у повній версії сайту" class="link">Житло в Ясіні<Arrow /></FutureLink>
+      </li>
+      <li>
+        <h3>Лазещина</h3>
+        <p>Сусіднє село в долині.</p>
+        <FutureLink note="Житло в Лазещині — у повній версії сайту" class="link">Житло в Лазещині<Arrow /></FutureLink>
+      </li>
+    </ul>
+  </div>
+</Section>
+
+<style>
+  .area { padding: 56px 0; background: var(--color-surface); border-top: 1px solid var(--color-line); }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: var(--fs-h2); line-height: 1.02; }
+  .head p { margin: 12px 0 0; font-size: var(--fs-17); color: var(--color-muted); }
+  .villages { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .villages li { border-top: 2px solid var(--color-text); padding-top: 12px; }
+  h3 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: var(--fs-32); line-height: 1.05; }
+  .villages p { margin: 4px 0 0; font-size: var(--fs-16); }
+  .villages :global(.link) { margin-top: 4px; min-height: var(--tap); color: var(--color-primary); font-weight: 700; }
+  .villages :global(.link:hover .arrow), .villages :global(.link:focus-visible .arrow) { transform: translateX(4px); }
+  @media (min-width: 768px) {
+    .area { padding: 72px 0; }
+    .grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+    .head { grid-column: 1 / span 4; }
+    .villages { grid-column: 5 / span 8; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); }
+  }
+</style>

@@ -1,0 +1,35 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Catalog from "../components/Catalog.astro";
+import Road from "../components/Road.astro";
+import Activities from "../components/Activities.astro";
+import Area from "../components/Area.astro";
+import Owners from "../components/Owners.astro";
+import Footer from "../components/Footer.astro";
+import StickyCta from "../components/StickyCta.astro";
+
+const title = "Драгобрат 2026: готелі, садиби, котеджі і ціни";
+const description = "Житло на Драгобраті з цінами 2026: готелі, приватні садиби, котеджі, глемпінг. Ціна з особи або за номер, що входить у ціну, трансфер з Ясіні.";
+const ld = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", "@id": "#website", name: "Dragobrat.biz", inLanguage: "uk", description, publisher: { "@id": "#org" } },
+    { "@type": "Organization", "@id": "#org", name: "INFOTOUR", description: "Мережа регіональних сайтів-каталогів курортів INFOTOUR", logo: "img/infotour.png" },
+    { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Головна", item: "#top" }] },
+  ],
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <script slot="head" type="application/ld+json" data-rec="SE-R003" set:html={JSON.stringify(ld)} />
+  <Header slot="header" />
+  <Hero />
+  <Catalog />
+  <Road />
+  <Activities />
+  <Area />
+  <Owners />
+  <Footer slot="footer" />
+  <StickyCta slot="footer" />
+</Base>

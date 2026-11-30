@@ -1,0 +1,55 @@
+---
+import FutureLink from "./FutureLink.astro";
+const nav = [
+  { href: "#catalog", label: "Житло" },
+  { href: "#road", label: "Дорога і підйомники" },
+  { href: "#activities", label: "Розваги" },
+  { href: "#area", label: "Ясіня і Лазещина" },
+  { href: "#owners", label: "Власникам" },
+];
+---
+<footer class="footer on-dark">
+  <div class="container grid">
+    <div class="about">
+      <p class="brand"><img src="img/infotour.webp" width="85" height="85" alt="" loading="lazy" />dragobrat.biz</p>
+      <p>Інформаційний туристичний інтернет-каталог про відпочинок та проживання на Драгобраті: готелі, приватні садиби, котеджі, кафе й ресторани.</p>
+    </div>
+    <nav class="links" aria-label="Розділи у футері">
+      <ul>
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+        <li><FutureLink note="Фотогалерея — у повній версії сайту">Фото</FutureLink></li>
+        <li><FutureLink note="Карта курорту — у повній версії сайту">Карта</FutureLink></li>
+      </ul>
+    </nav>
+    <div class="meta">
+      <p class="lang"><span aria-current="true">UA</span> <FutureLink note="Російська версія — у повній версії сайту">RU</FutureLink></p>
+      <p>Dragobrat.biz — частина мережі сайтів-каталогів курортів INFOTOUR: Яремче, Славське, Поляна, Пилипець, Трускавець, Львів та інші.</p>
+      <p class="copy">© 2007–2026 INFOTOUR</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer { background: var(--color-text); color: var(--color-on-dark-muted); padding: 56px 0 40px; border-top: 1px solid var(--color-muted); font-size: var(--fs-16); }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .brand { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; font-family: var(--font-display); font-weight: 700; font-size: var(--fs-24); color: var(--color-on-dark); }
+  .brand img { width: 32px; height: 32px; border-radius: 50%; }
+  .about p:last-child { margin: 0; max-width: 28em; }
+  .links ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  .links a, .links :global(.future-link) { display: inline-flex; align-items: center; min-height: var(--tap); color: var(--color-on-dark); text-decoration: none; }
+  .links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .links :global(.future-link) { color: var(--color-on-dark-muted); }
+  .footer :global(.future-link__note) { background: var(--color-on-dark); color: var(--color-text); top: auto; bottom: calc(100% + 8px); }
+  .footer { overflow-x: clip; }
+  .meta p { margin: 0 0 12px; max-width: 30em; }
+  .lang { display: flex; align-items: center; gap: 12px; }
+  .lang > span:first-child { color: var(--color-on-dark); font-weight: 700; }
+  .lang :global(.future-link) { min-height: var(--tap); }
+  .copy { color: var(--color-on-dark); }
+  @media (min-width: 768px) {
+    .grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+    .about { grid-column: 1 / span 5; }
+    .links { grid-column: 6 / span 3; }
+    .meta { grid-column: 9 / span 4; }
+  }
+</style>

@@ -1,0 +1,60 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import Arrow from "./Arrow.astro";
+---
+<Section id="owners" class="owners on-dark">
+  <div class="container grid">
+    <div class="text">
+      <h2>Власникам закладів</h2>
+      <p>Заклад у каталозі — це картка з фото, ціною з одиницею і тим, що входить у ціну. На сторінці закладу — його прямий телефон: бронювання через сайт немає, турист телефонує вам напряму.</p>
+      <FutureLink note="Умови розміщення — у повній версії сайту" class="btn-light">Розмістити заклад<Arrow /></FutureLink>
+    </div>
+    <figure class="sample">
+      <div class="sample-card">
+        <div class="sample-photo">
+          <img src="img/milenium-800.webp" srcset="img/milenium-400.webp 400w, img/milenium-800.webp 800w" sizes="(min-width: 768px) 520px, 100vw" width="800" height="533" alt="Готель Міленіум — приклад картки в каталозі" loading="lazy" decoding="async" />
+        </div>
+        <p class="sample-price"><span class="amount">1400–1800 грн</span> <span class="unit">з особи</span></p>
+        <p class="sample-inc">+ 2-разове харчування</p>
+        <p class="sample-name">Міленіум</p>
+      </div>
+      <figcaption>
+        <ol class="notes">
+          <li>Фото закладу</li>
+          <li>Ціна з одиницею</li>
+          <li>Що входить у ціну</li>
+          <li>Прямий телефон — на сторінці закладу</li>
+        </ol>
+      </figcaption>
+    </figure>
+  </div>
+</Section>
+
+<style>
+  .owners { background: var(--color-text); color: var(--color-on-dark); padding: var(--section-y) 0; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: var(--fs-h2); line-height: 1.02; }
+  .text p { margin: 16px 0 28px; font-size: var(--fs-17); line-height: 1.55; color: var(--color-on-dark-muted); max-width: 32em; }
+  .text :global(.btn-light) { min-height: 52px; padding: 0 24px; border: 1px solid var(--color-on-dark); border-radius: var(--radius); font-weight: 700; color: var(--color-on-dark); transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
+  .text :global(.btn-light:hover) { background: var(--color-on-dark); color: var(--color-text); }
+  .text :global(.btn-light:hover .arrow) { transform: translateX(4px); }
+  .owners :global(.future-link__note) { background: var(--color-on-dark); color: var(--color-text); }
+  .sample { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .sample-card { background: var(--color-surface); color: var(--color-text); border-radius: var(--radius); padding: 12px 12px 20px; }
+  .sample-photo { aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius-img); }
+  .sample-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  .sample-price { margin: 16px 0 0; font-family: var(--font-display); font-size: var(--fs-32); line-height: 1.05; }
+  .amount { font-weight: 700; font-variant-numeric: lining-nums tabular-nums; }
+  .unit { font-weight: 500; color: var(--color-muted); }
+  .sample-inc { margin: 4px 0 0; }
+  .sample-name { margin: 8px 0 0; font-weight: 700; font-size: var(--fs-20); }
+  .notes { margin: 0; padding: 0 0 0 1.4em; display: grid; gap: 8px; color: var(--color-on-dark-muted); font-size: var(--fs-16); }
+  .notes li::marker { color: var(--color-on-dark); font-weight: 700; }
+  @media (min-width: 768px) {
+    .grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; }
+    .text { grid-column: 1 / span 5; }
+    .sample { grid-column: 7 / span 6; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: end; }
+  }
+  @media (prefers-reduced-motion: reduce) { .text :global(.btn-light) { transition: none; } }
+</style>

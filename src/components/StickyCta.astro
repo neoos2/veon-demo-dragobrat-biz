@@ -1,0 +1,15 @@
+---
+// Mobile-only fixed "Обрати житло": appears after the hero, hides while the catalog is on screen (UX-R004).
+---
+<a class="sticky-cta" href="#catalog" data-rec="UX-R004" data-sticky-cta>Обрати житло</a>
+<script>
+  const btn = document.querySelector<HTMLElement>("[data-sticky-cta]");
+  const hero = document.querySelector("#hero");
+  const catalog = document.querySelector("#catalog");
+  if (btn && hero && catalog && "IntersectionObserver" in window) {
+    let heroOn = true, catalogOn = false;
+    const sync = () => { const on = !heroOn && !catalogOn; btn.classList.toggle("is-on", on); document.documentElement.classList.toggle("sticky-on", on); };
+    new IntersectionObserver(([e]) => { heroOn = e.isIntersecting; sync(); }).observe(hero);
+    new IntersectionObserver(([e]) => { catalogOn = e.isIntersecting; sync(); }, { rootMargin: "-20% 0px -20% 0px" }).observe(catalog);
+  }
+</script>

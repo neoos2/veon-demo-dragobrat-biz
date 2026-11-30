@@ -1,0 +1,58 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import Arrow from "./Arrow.astro";
+const cars = [
+  { name: "УАЗ", price: "500 грн", unit: "з особи" },
+  { name: "Land Cruiser", price: "2500 грн", unit: "за авто" },
+  { name: "ГАЗ-66", price: "5000 грн", unit: "за авто" },
+];
+---
+<Section id="road" rec="UX-R006" class="road on-dark">
+  <div class="container grid">
+    <div class="text">
+      <h2>Дорога і підйомники</h2>
+      <p>На полонину з Ясіні піднімає трансфер Karpaty Express. Ціна — так само двома способами: з особи або за все авто.</p>
+      <div class="links">
+        <FutureLink note="Сторінка трансферу — у повній версії сайту" class="link">Трансфер<Arrow /></FutureLink>
+        <FutureLink note="Підйомники і ціни — у повній версії сайту" class="link fl-end">Підйомники і ціни<Arrow /></FutureLink>
+      </div>
+    </div>
+    <div class="table">
+      <h3 class="table-title">Трансфер Ясіня — Драгобрат</h3>
+      <ul class="cars" data-reveal>
+        {cars.map((c, i) => (
+          <li style={`--i:${i}`}>
+            <span class="car">{c.name}</span>
+            <span class="car-price"><span class="amount">{c.price}</span> <span class="unit">{c.unit}</span></span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .road { background: var(--color-primary-dark); color: var(--color-on-dark); padding: var(--section-y) 0; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: var(--fs-h2); line-height: 1.02; }
+  .text p { margin: 16px 0 0; font-size: var(--fs-17); line-height: 1.55; color: var(--color-on-dark-muted); max-width: 34em; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 24px; }
+  .links :global(.link) { min-height: var(--tap); font-weight: 700; color: var(--color-on-dark); border-bottom: 1px solid var(--color-on-dark-muted); }
+  .links :global(.link:hover .arrow), .links :global(.link:focus-visible .arrow) { transform: translateX(4px); }
+  .road :global(.future-link__note) { background: var(--color-on-dark); color: var(--color-text); }
+  .table-title { margin: 0 0 8px; font-family: var(--font-body); font-weight: 700; font-size: var(--fs-17); color: var(--color-on-dark-muted); }
+  .cars { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-on-dark-muted); }
+  .cars li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; padding: 20px 0; border-bottom: 1px solid var(--color-on-dark-muted); }
+  .car { font-variant-numeric: lining-nums tabular-nums; font-family: var(--font-display); font-weight: 500; font-size: var(--fs-32); line-height: 1.05; }
+  .car-price { font-variant-numeric: lining-nums tabular-nums; font-family: var(--font-display); font-size: var(--fs-32); line-height: 1.05; white-space: nowrap; }
+  .amount { font-weight: 700; }
+  .unit { font-weight: 500; color: var(--color-on-dark-muted); }
+  @media (max-width: 479px) { .cars li { flex-direction: column; align-items: flex-start; } }
+  @media (min-width: 768px) {
+    .grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+    .text { grid-column: 1 / span 5; }
+    .table { grid-column: 7 / span 6; }
+    .car, .car-price { font-size: clamp(2rem, 1.2rem + 1.6vw, 2.75rem); font-variant-numeric: lining-nums tabular-nums; }
+  }
+</style>

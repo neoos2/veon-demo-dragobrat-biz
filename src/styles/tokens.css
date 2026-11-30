@@ -1,0 +1,49 @@
+/* Hallmark · shape: catalogue home, hero then two price scales then road, activities, area, owners · genre: editorial · theme: custom · job: book · idea: "Дві ціни поруч — з особи і за номер" · vibe: "сніг, чесні ціни, фірмовий синій INFOTOUR"
+ * paper: #F4F7F8 · accent: #C23B22 (primary #007799) · display: Cuprum · body: Istok Web · hero: смуга панорами без тексту, під нею H1 і ключ двох цін-кнопок, чипи типів · nav: біла шапка, 5 якорів + UA/RU · footer: темний, опис каталогу і мережа INFOTOUR · imagery: client photos · signature: ключ цін «з особи / за номер», що перемикає каталог
+ * axes: light/display-condensed/warm-red-on-cool · posture: restrained · surface: absolute · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: imagery, client photos carry a watermark; cards crop 16:9 from the top so the large band mostly falls outside the frame */
+/* Hallmark · waive 7b · --color-surface/--color-on-dark #FFFFFF in design/concept.md palette (cards, text on #005A73 and #0F2830) · approved concept palette; the page paper is the tinted #F4F7F8 */
+/* Hallmark · waive 11 · .row:hover .photo img scale(1.03) · concept «Движение» effect 4 asks for it; hover only, reduced-motion off */
+/* Hallmark · waive 77 · #area is a compact strip (two village names, H3 under H2) · fix cycle asked to tighten it: no client photos or facts for the valley villages, so no mass is invented */
+/* Client design tokens from design/concept.md (veon-concept: colors, fonts). */
+:root {
+  --color-bg: #F4F7F8;
+  --color-surface: #FFFFFF;
+  --color-surface-2: #E3EEF1;
+  --color-text: #0F2830;
+  --color-muted: #4A5F67;
+  --color-primary: #007799;
+  --color-primary-dark: #005A73;
+  --color-accent: #C23B22;
+  --color-line: #C9D6DB;
+  --color-on-dark: #FFFFFF;
+  --color-on-dark-muted: #E3EEF1;
+
+  --font-display: "Cuprum", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "Istok Web", system-ui, sans-serif;
+
+  --fs-14: 0.875rem;
+  --fs-16: 1rem;
+  --fs-17: 1.0625rem;
+  --fs-20: 1.25rem;
+  --fs-24: 1.5rem;
+  --fs-32: 2rem;
+  --fs-h2: clamp(2.25rem, 1.6rem + 2vw, 3rem);
+  --fs-h1: clamp(2.5rem, 1.2rem + 4.4vw, 4.75rem);
+
+  --radius: 4px;
+  --radius-img: 2px;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 400ms;
+  --dur-fast: 200ms;
+
+  --space: 20px;
+  --gutter: 24px;
+  --section-y: 72px;
+  --container: 1280px;
+  --header-h: 60px;
+  --tap: 44px;
+}
+@media (min-width: 768px) {
+  :root { --space: 40px; --section-y: 120px; --header-h: 72px; }
+}

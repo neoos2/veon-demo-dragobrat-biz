@@ -1,0 +1,103 @@
+---
+import Section from "./Section.astro";
+import Arrow from "./Arrow.astro";
+import { kinds } from "../data/listings";
+---
+<Section id="hero" rec="UX-R001,MA-R003,GA-R003" class="hero">
+  <div class="panorama">
+    <img
+      src="img/hero-1280.webp"
+      srcset="img/hero-640.webp 640w, img/hero-1280.webp 1280w, img/hero-1920.webp 1920w"
+      sizes="100vw"
+      width="1920" height="539"
+      alt="Засніжені ялини й дерев'яні готелі на полонині Драгобрат, позаду гірський хребет"
+      fetchpriority="high"
+      decoding="async"
+    />
+  </div>
+  <div class="container grid">
+    <div class="intro" data-rec="SE-R001,SE-R002">
+      <h1>Готелі, садиби й котеджі Драгобрату з цінами 2026</h1>
+      <p class="lead">Каталог житла на полонині: ціна з особи або за номер, що входить у ціну, і прямі контакти закладів.</p>
+      <a class="btn" href="#catalog">Обрати житло<Arrow /></a>
+    </div>
+    <div class="key" role="group" aria-labelledby="key-title">
+      <h2 id="key-title" class="key-title">Ціни 2026</h2>
+      <ul class="key-list">
+        <li>
+          <a class="key-row" href="#catalog" data-set-unit="person">
+            <span class="key-price">800–2080 грн</span>
+            <span class="key-unit">з особи, зазвичай з харчуванням</span>
+            <Arrow class="key-arrow" />
+          </a>
+        </li>
+        <li>
+          <a class="key-row" href="#catalog" data-set-unit="room">
+            <span class="key-price">2600–19000 грн</span>
+            <span class="key-unit">за номер чи будинок</span>
+            <Arrow class="key-arrow" />
+          </a>
+        </li>
+      </ul>
+      <p class="key-note">У частині закладів ціна договірна — уточнюйте в закладі.</p>
+    </div>
+    <nav class="chips" aria-label="Швидкий вибір за типом житла">
+      <ul>
+        {kinds.map((k) => <li><a class="chip" href="#catalog" data-set-kind={k.id}>{k.label}</a></li>)}
+      </ul>
+    </nav>
+  </div>
+</Section>
+
+<style>
+  .hero { padding-bottom: 48px; }
+  .panorama { overflow: hidden; background: var(--color-surface-2); height: min(28vh, 220px); }
+  .panorama img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+  :global(.js) .panorama img { animation: hero-open 500ms var(--ease-out) both; }
+  @keyframes hero-open { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; padding-top: 24px; }
+  h1 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: var(--fs-h1); line-height: 1; letter-spacing: 0; color: var(--color-text); overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+  .lead { margin: 16px 0 20px; font-size: var(--fs-17); line-height: 1.5; color: var(--color-muted); max-width: 36em; }
+  .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: var(--radius); background: var(--color-primary); color: var(--color-on-dark); font-weight: 700; font-size: var(--fs-17); text-decoration: none; transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out); }
+  .btn:hover { background: var(--color-primary-dark); }
+  .btn:hover :global(.arrow) { transform: translateX(4px); }
+  .btn:active { transform: scale(.98); }
+  .key-title { margin: 0 0 4px; font-family: var(--font-body); font-weight: 700; font-size: var(--fs-16); color: var(--color-muted); }
+  .key-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-line); }
+  .key-list li { border-bottom: 1px solid var(--color-line); }
+  .key-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: 12px; padding: 12px 0; min-height: 64px; text-decoration: none; color: var(--color-text); }
+  .key-row::before { content: ""; position: absolute; left: -12px; top: 12px; bottom: 12px; width: 3px; background: var(--color-accent); transform: scaleY(0); transform-origin: top; transition: transform 240ms var(--ease-out); }
+  .key-row:hover::before, .key-row:focus-visible::before { transform: scaleY(1); }
+  .key-price { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-32); line-height: 1.05; font-variant-numeric: lining-nums tabular-nums; }
+  .key-unit { grid-column: 1; font-size: var(--fs-16); color: var(--color-muted); }
+  .key-row :global(.key-arrow) { grid-column: 2; grid-row: 1 / span 2; align-self: center; color: var(--color-primary); width: 24px; height: 24px; }
+  .key-row:hover :global(.key-arrow) { transform: translateX(4px); }
+  .key-row:active { transform: scale(.98); }
+  .key-note { margin: 12px 0 0; font-size: var(--fs-16); color: var(--color-muted); }
+  .chips ul { display: flex; gap: 8px; list-style: none; margin: 0 calc(-1 * var(--space)); padding: 4px var(--space) 8px; overflow-x: auto; scrollbar-width: none; }
+  .chips ul::-webkit-scrollbar { display: none; }
+  @media (max-width: 767px) { .intro { order: 1; } .key { order: 2; } .chips { order: 3; } .panorama { height: min(26vh, 200px); } }
+  .chip { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 16px; border: 1px solid var(--color-muted); border-radius: var(--radius); color: var(--color-text); background: var(--color-surface); text-decoration: none; white-space: nowrap; font-size: var(--fs-16); transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out); }
+  .chip:hover { background: var(--color-text); color: var(--color-on-dark); }
+  .chip:active { transform: scale(.98); }
+
+  @media (min-width: 768px) {
+    .panorama { height: min(30vh, 400px); }
+    :global(.js) .panorama img { animation-duration: 700ms; }
+    .grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 28px; padding-top: 40px; }
+    .intro { grid-column: 1 / span 7; }
+    .key { grid-column: 9 / span 4; align-self: start; padding-top: 8px; }
+    .chips { grid-column: 1 / -1; }
+    .chips ul { margin: 0; padding: 0; flex-wrap: wrap; overflow: visible; }
+    .lead { font-size: var(--fs-20); margin: 20px 0 28px; }
+    .btn { min-height: 52px; }
+  }
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .intro, .key { grid-column: 1 / -1; }
+  }
+  @media (min-width: 1024px) { .key-price { font-size: clamp(2.25rem, 1rem + 2vw, 3rem); } }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .panorama img { animation: none; }
+    .key-row::before, .chip, .btn, .key-row :global(.key-arrow) { transition: none; }
+  }
+</style>
